@@ -1,0 +1,86 @@
+-- Place this LocalScript inside StarterGui
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- === FUNCTION TO CREATE LOADING SCREEN ===
+local function createLoadingScreen()
+    local screen = Instance.new("ScreenGui")
+    screen.Name = "LoadingScreen"
+    screen.Parent = playerGui
+
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0.4, 0, 0.2, 0)
+    frame.Position = UDim2.new(0.3, 0, 0.4, 0)
+    frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    frame.Parent = screen
+
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -10, 0.5, 0)
+    label.Position = UDim2.new(0, 5, 0, 5)
+    label.BackgroundTransparency = 1
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextScaled = true
+    label.Text = "Loading 0%"
+    label.Parent = frame
+
+    local progressBar = Instance.new("Frame")
+    progressBar.Size = UDim2.new(0, 0, 0.2, 0)
+    progressBar.Position = UDim2.new(0, 0, 0.7, 0)
+    progressBar.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+    progressBar.Parent = frame
+
+    for i = 0, 100 do
+        wait(0.03)
+        label.Text = "Loading "..i.."%"
+        progressBar.Size = UDim2.new(i/100, 0, 0.2, 0)
+    end
+
+    wait(0.3)
+    screen:Destroy()
+end
+
+-- === FUNCTION TO TOGGLE ALL SAFE DELTA SETTINGS ===
+local function toggleAllDeltaSettings()
+    local deltaGui = playerGui:FindFirstChild("DeltaSettingsGui")
+    if deltaGui then
+        for _, button in ipairs(deltaGui:GetDescendants()) do
+            if button:IsA("TextButton") and button.Name ~= "AntiScam" and button.Name ~= "VerifyTeleports" then
+                button:Activate() -- toggles the setting
+            end
+        end
+    else
+        warn("Delta Settings GUI not found!")
+    end
+end
+
+-- === FUNCTION TO CREATE ONE-CLICK GUI ===
+local function createOneClickGUI()
+    local screen = Instance.new("ScreenGui")
+    screen.Name = "DeltaOneClickGUI"
+    screen.Parent = playerGui
+
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0.3, 0, 0.15, 0)
+    frame.Position = UDim2.new(0.35, 0, 0.425, 0)
+    frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    frame.Parent = screen
+
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(0.9, 0, 0.6, 0)
+    button.Position = UDim2.new(0.05, 0, 0.2, 0)
+    button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextScaled = true
+    button.Text = "Toggle All Safe Settings"
+    button.Parent = frame
+
+    button.MouseButton1Click:Connect(function()
+        toggleAllDeltaSettings()
+        screen:Destroy()
+    end)
+end
+
+-- === MAIN EXECUTION ===
+createLoadingScreen()
+createOneClickGUI()
